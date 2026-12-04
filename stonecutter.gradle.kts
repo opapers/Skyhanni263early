@@ -126,6 +126,43 @@ stonecutter handlers {
 
 stonecutter parameters {
     replacements {
+        string(current.parsed >= "26.3") {
+            // 26.3 moved the public rendering API from com.mojang.blaze3d to com.mojang.renderpearl.
+            // Classes that share a prefix with another entry in the same package (GpuBufferSlice, GpuTextureView,
+            // VertexFormatElement, RenderPipeline$Snippet) are covered by that entry.
+            val renderpearlMoves = mapOf(
+                "com.mojang.blaze3d.GpuFormat" to "com.mojang.renderpearl.api.GpuFormat",
+                "com.mojang.blaze3d.IndexType" to "com.mojang.renderpearl.api.pipeline.IndexType",
+                "com.mojang.blaze3d.PrimitiveTopology" to "com.mojang.renderpearl.api.pipeline.PrimitiveTopology",
+                "com.mojang.blaze3d.buffers.GpuBuffer" to "com.mojang.renderpearl.api.buffers.GpuBuffer",
+                "com.mojang.blaze3d.pipeline.BindGroupLayout" to "com.mojang.renderpearl.api.pipeline.BindGroupLayout",
+                "com.mojang.blaze3d.pipeline.BlendFunction" to "com.mojang.renderpearl.api.pipeline.BlendFunction",
+                "com.mojang.blaze3d.pipeline.ColorTargetState" to "com.mojang.renderpearl.api.pipeline.ColorTargetState",
+                "com.mojang.blaze3d.pipeline.DepthStencilState" to "com.mojang.renderpearl.api.pipeline.DepthStencilState",
+                "com.mojang.blaze3d.pipeline.RenderPipeline" to "com.mojang.renderpearl.api.pipeline.RenderPipeline",
+                "com.mojang.blaze3d.platform.CompareOp" to "com.mojang.renderpearl.api.pipeline.CompareOp",
+                "com.mojang.blaze3d.shaders.UniformType" to "com.mojang.renderpearl.api.pipeline.UniformType",
+                "com.mojang.blaze3d.systems.CommandEncoder" to "com.mojang.renderpearl.api.commands.CommandEncoder",
+                "com.mojang.blaze3d.systems.GpuDevice" to "com.mojang.renderpearl.api.device.GpuDevice",
+                "com.mojang.blaze3d.systems.RenderPass" to "com.mojang.renderpearl.api.commands.RenderPass",
+                "com.mojang.blaze3d.textures.FilterMode" to "com.mojang.renderpearl.api.textures.FilterMode",
+                "com.mojang.blaze3d.textures.GpuSampler" to "com.mojang.renderpearl.api.textures.GpuSampler",
+                "com.mojang.blaze3d.textures.GpuTexture" to "com.mojang.renderpearl.api.textures.GpuTexture",
+                "com.mojang.blaze3d.vertex.VertexFormat" to "com.mojang.renderpearl.api.vertex.VertexFormat",
+            )
+            renderpearlMoves.forEach { (old, new) ->
+                replace(old, new)
+                // Descriptors in mixin targets and the classtweaker
+                replace(old.replace('.', '/'), new.replace('.', '/'))
+            }
+
+            // EnderMan was renamed to Enderman. Kotlin keeps using the old name through an import alias;
+            // MixinEnderMan.java uses a wildcard import and a version comment instead.
+            replace(
+                "import net.minecraft.world.entity.monster.EnderMan",
+                "import net.minecraft.world.entity.monster.Enderman as EnderMan",
+            )
+        }
         string(current.parsed < "26.2") {
             replace("net.minecraft.world.entity.monster.cubemob.MagmaCube", "net.minecraft.world.entity.monster.MagmaCube")
             replace("net.minecraft.world.entity.monster.cubemob.Slime", "net.minecraft.world.entity.monster.Slime")
