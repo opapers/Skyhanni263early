@@ -192,12 +192,13 @@ dependencies {
     "productionRuntimeMods"(libs.devauth)
 
     val moulconfigVersion = target.minecraftVersion.moulconfigMinecraftVersionOverride ?: target.minecraftVersion.versionName
-    shadowImpl("org.notenoughupdates.moulconfig:modern-$moulconfigVersion:${libs.versions.moulconfig.get()}") {
+    val moulconfigRelease = target.minecraftVersion.moulconfigVersionOverride ?: libs.versions.moulconfig.get()
+    shadowImpl("org.notenoughupdates.moulconfig:modern-$moulconfigVersion:$moulconfigRelease") {
         exclude("org.jetbrains.kotlin")
         exclude("org.jetbrains.kotlinx")
     }
     "minecraftTestClientRuntimeLibraries"(
-        "org.notenoughupdates.moulconfig:modern-$moulconfigVersion:${libs.versions.moulconfig.get()}"
+        "org.notenoughupdates.moulconfig:modern-$moulconfigVersion:$moulconfigRelease"
     )
 
     shadowImpl(libs.libautoupdate) {
