@@ -27,8 +27,14 @@ public abstract class MixinClientLevel {
         }
     }
 
+    // 26.3 merged the breaking sound into addBreakingBlockEffects, so only the particle part is cancelled there
+    //? if >= 26.3 {
+    /*@Inject(method = "addBreakingParticles", at = @At("HEAD"), cancellable = true)
+    private void onAddBlockBreakingParticles(BlockPos blockPos, Direction direction, BlockState blockState, CallbackInfo ci) {
+    *///?} else {
     @Inject(method = "addBreakingBlockEffect", at = @At("HEAD"), cancellable = true)
     private void onAddBlockBreakingParticles(BlockPos blockPos, Direction direction, CallbackInfo ci) {
+    //?}
         if (ParticleHider.shouldHideBlockParticles()) {
             ci.cancel();
         }
