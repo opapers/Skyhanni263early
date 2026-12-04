@@ -7,7 +7,14 @@ import at.hannibal2.skyhanni.config.commands.CommandRegistrationEvent
 import at.hannibal2.skyhanni.skyhannimodule.SkyHanniModule
 import at.hannibal2.skyhanni.test.command.ErrorManager
 import at.hannibal2.skyhanni.utils.coroutines.CoroutineSettings
+//? if >= 26.3 {
+/*import net.minecraft.client.Minecraft
+import org.lwjgl.sdl.SDLError
+import org.lwjgl.sdl.SDLMessageBox
+import java.util.concurrent.CompletableFuture
+*///?} else {
 import org.lwjgl.util.tinyfd.TinyFileDialogs
+//?}
 import kotlin.time.Duration
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.sync.Mutex
@@ -23,6 +30,24 @@ object DialogUtils {
         withIOContext = true,
     ).withMutex(dialogMutex)
 
+    //? if >= 26.3 {
+    /*// 26.3 no longer ships tinyfd, so SDL's message box is used instead.
+    private val hasGraphicalBackend = true
+
+    private fun currentBackend(): String? = null
+
+    private fun String.stripForbiddenChars(): String = this
+
+    private fun messageBox(title: String, message: String): Boolean {
+        val show = {
+            SDLMessageBox.SDL_ShowSimpleMessageBox(SDLMessageBox.SDL_MESSAGEBOX_INFORMATION, title, message, 0L).also {
+                if (!it) error("SDL_ShowSimpleMessageBox failed: ${SDLError.SDL_GetError()}")
+            }
+        }
+        // macOS only allows UI on the main thread; this blocks the game until the popup is closed.
+        return if (OSUtils.isMac) CompletableFuture.supplyAsync(show, Minecraft.getInstance()).join() else show()
+    }
+    *///?} else {
     /**
      * tinyfd replaces the whole string with `INVALID MESSAGE WITH QUOTES` if any of these are present,
      * as the Unix backends build a shell command line.
@@ -42,6 +67,13 @@ object DialogUtils {
      * Only meaningful directly after a call, so it is read while still holding [dialogMutex].
      */
     private fun currentBackend(): String? = TinyFileDialogs.tinyfd_getGlobalChar("tinyfd_response")
+
+    private fun String.stripForbiddenChars(): String = filterNot { it in forbiddenCharacters }
+
+    private fun messageBox(title: String, message: String): Boolean {
+        return TinyFileDialogs.tinyfd_messageBox(title, message, "ok", "info", 1) != 0
+    }
+    //?}
 
     /**
      * Opens a modal message box outside the game window.
@@ -77,12 +109,6 @@ object DialogUtils {
                 "message" to message,
             )
         }
-    }
-
-    private fun String.stripForbiddenChars(): String = filterNot { it in forbiddenCharacters }
-
-    private fun messageBox(title: String, message: String): Boolean {
-        return TinyFileDialogs.tinyfd_messageBox(title, message, "ok", "info", 1) != 0
     }
 
     @HandleEvent

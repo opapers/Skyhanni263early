@@ -97,6 +97,9 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, S extend
     public void getRenderState(LivingEntityRenderState state, boolean showBody, boolean translucent, boolean showOutline, CallbackInfoReturnable<RenderType> cir) {
         if (showBody && EntityRenderDispatcherHookKt.getEntity() instanceof LivingEntity livingEntity) {
             if (EntityTransparencyManager.getEntityTransparency(livingEntity) == null) return;
+            //? if >= 26.3 {
+            /*cir.setReturnValue(RenderTypes.entityTranslucentCull(this.getTextureLocation(state)));
+            *///?} else
             cir.setReturnValue(RenderTypes.entityTranslucentCullItemTarget(this.getTextureLocation(state)));
         }
     }

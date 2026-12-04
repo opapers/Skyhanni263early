@@ -227,13 +227,17 @@ enum class SkyHanniTypeAdapters(
         InputConstants.Key::class.java,
         object : TypeAdapter<InputConstants.Key>() {
             override fun write(out: JsonWriter, value: InputConstants.Key) {
-                // TODO: Remove for 26.3
+                // Keybinds are stored with the 26.3+ key names; 26.3 already uses those names natively.
+                //? if >= 26.3 {
+                /*out.value(value.name)
+                *///?} else {
                 val newIdentifier = when (val identifier = value.name) {
                     "key.keyboard.keypad.decimal" -> "key.keyboard.keypad.period"
                     "key.keyboard.menu" -> "key.keyboard.application"
                     else -> identifier
                 }
                 out.value(newIdentifier)
+                //?}
             }
 
             override fun read(reader: JsonReader): InputConstants.Key {
@@ -249,7 +253,10 @@ enum class SkyHanniTypeAdapters(
                     else -> throw IllegalArgumentException("Expected STRING or INT but got $token")
                 }
 
-                // TODO: Remove for 26.3
+                // Keybinds are stored with the 26.3+ key names; translate them back on older versions.
+                //? if >= 26.3 {
+                /*return InputKeys.identifier(identifier)
+                *///?} else {
                 val newIdentifier = when (identifier) {
                     "key.keyboard.keypad.period" -> "key.keyboard.keypad.decimal"
                     "key.keyboard.application" -> "key.keyboard.menu"
@@ -257,6 +264,7 @@ enum class SkyHanniTypeAdapters(
                 }
 
                 return InputKeys.identifier(newIdentifier)
+                //?}
             }
         }
     ),

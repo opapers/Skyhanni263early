@@ -38,11 +38,11 @@ internal class SkyHanniItemAtlasRenderer(
         val size = sizePixels.toFloat()
         val bufferSlice = projectionBuffer.getBuffer(Projection().apply { this.setupOrtho(-1000f, 1000f, size, size, true) })
         RenderSystem.setProjectionMatrix(bufferSlice, ProjectionType.ORTHOGRAPHIC)
-        RenderSystem.outputColorTextureOverride = textureView
-        RenderSystem.outputDepthTextureOverride = depthTextureView
+        RenderCompat.outputColorTextureOverride = textureView
+        RenderCompat.outputDepthTextureOverride = depthTextureView
         block()
-        RenderSystem.outputColorTextureOverride = null
-        RenderSystem.outputDepthTextureOverride = null
+        RenderCompat.outputColorTextureOverride = null
+        RenderCompat.outputDepthTextureOverride = null
     }
 
     fun renderItemToAtlas(
@@ -101,6 +101,8 @@ internal class SkyHanniItemAtlasRenderer(
         RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(
             texture, GuiRenderer.CLEAR_COLOR, depthTexture, RenderCompat.CLEAR_DEPTH,
             x, sizePixels - y - size, size, size,
+            //? if >= 26.3
+            /*0,*/
         )
     }
 }

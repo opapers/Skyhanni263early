@@ -49,6 +49,10 @@ public abstract class MixinItemFeatureRenderer {
     private RenderType modifyRenderLayer(RenderType layer) {
         if (EntityRenderDispatcherHookKt.getEntity() instanceof LivingEntity livingEntity) {
             if (EntityTransparencyManager.getEntityTransparency(livingEntity) == null) return layer;
+            // 26.3 removed the standalone translucent glint render type, so the original one is kept.
+            //? if >= 26.3 {
+            /*return layer;
+            *///?} else
             return RenderTypes.glintTranslucent();
         }
         return layer;

@@ -34,6 +34,9 @@ public abstract class MixinCapeLayer {
         if (skinTextures.cape() != null && EntityRenderDispatcherHookKt.getEntity() instanceof LivingEntity livingEntity) {
             Integer entityAlpha = EntityTransparencyManager.getEntityTransparency(livingEntity);
             if (entityAlpha == null) return original;
+            //? if >= 26.3 {
+            /*return RenderTypes.entityTranslucentCull(skinTextures.cape().texturePath());
+            *///?} else
             return RenderTypes.entityTranslucentCullItemTarget(skinTextures.cape().texturePath());
         }
         return original;

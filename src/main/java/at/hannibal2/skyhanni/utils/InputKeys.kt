@@ -6,7 +6,11 @@ import net.minecraft.client.input.KeyEvent
 @Suppress("unused")
 object InputKeys {
     fun keyboard(value: Int): InputConstants.Key =
+        //? if >= 26.3 {
+        /*InputConstants.Type.KEYBOARD.getOrCreate(value)
+        *///?} else {
         InputConstants.Type.KEYSYM.getOrCreate(value)
+        //?}
 
     fun mouse(button: Int): InputConstants.Key =
         InputConstants.Type.MOUSE.getOrCreate(button)
@@ -80,6 +84,7 @@ object InputKeys {
     val KEY_F22 = keyboard(InputConstants.KEY_F22)
     val KEY_F23 = keyboard(InputConstants.KEY_F23)
     val KEY_F24 = keyboard(InputConstants.KEY_F24)
+    //? if < 26.3
     val KEY_F25 = keyboard(InputConstants.KEY_F25)
     val KEY_NUMLOCK = keyboard(InputConstants.KEY_NUMLOCK)
     val KEY_NUMPAD0 = keyboard(InputConstants.KEY_NUMPAD0)
@@ -119,11 +124,19 @@ object InputKeys {
     val KEY_LALT = keyboard(InputConstants.KEY_LALT)
     val KEY_LCONTROL = keyboard(InputConstants.KEY_LCONTROL)
     val KEY_LSHIFT = keyboard(InputConstants.KEY_LSHIFT)
+    //? if >= 26.3 {
+    /*val KEY_LSUPER = keyboard(InputConstants.KEY_LGUI)
+    *///?} else {
     val KEY_LSUPER = keyboard(InputConstants.KEY_LSUPER)
+    //?}
     val KEY_RALT = keyboard(InputConstants.KEY_RALT)
     val KEY_RCONTROL = keyboard(InputConstants.KEY_RCONTROL)
     val KEY_RSHIFT = keyboard(InputConstants.KEY_RSHIFT)
+    //? if >= 26.3 {
+    /*val KEY_RSUPER = keyboard(InputConstants.KEY_RGUI)
+    *///?} else {
     val KEY_RSUPER = keyboard(InputConstants.KEY_RSUPER)
+    //?}
     val KEY_RETURN = keyboard(InputConstants.KEY_RETURN)
     val KEY_ESCAPE = keyboard(InputConstants.KEY_ESCAPE)
     val KEY_BACKSPACE = keyboard(InputConstants.KEY_BACKSPACE)

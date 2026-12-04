@@ -1,6 +1,15 @@
+//? if >= 26.3 {
+/*#version 330
+#extension GL_ARB_separate_shader_objects : require
+*///?} else {
 #version 150
+//?}
 
+//? if >= 26.3 {
+/*layout(location = 0) in vec4 vertexColor;
+*///?} else {
 in vec4 vertexColor;
+//?}
 
 layout(std140) uniform SkyHanniChromaUniforms {
     float chromaSize;
@@ -9,7 +18,11 @@ layout(std140) uniform SkyHanniChromaUniforms {
     int forwardDirection;
 };
 
+//? if >= 26.3 {
+/*layout(location = 0) out vec4 fragColor;
+*///?} else {
 out vec4 fragColor;
+//?}
 
 float rgb2b(vec3 rgb) {
     return max(max(rgb.r, rgb.g), rgb.b);

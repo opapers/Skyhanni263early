@@ -20,6 +20,10 @@ public abstract class MixinEquipmentLayerRenderer {
          if (EntityRenderDispatcherHookKt.getEntity() instanceof LivingEntity livingEntity) {
              Integer entityAlpha = EntityTransparencyManager.getEntityTransparency(livingEntity);
              if (entityAlpha == null) return original;
+             // 26.3 removed the translucent armor render type; the translucent entity type is the closest match.
+             //? if >= 26.3 {
+             /*return RenderTypes.entityTranslucent(identifier);
+             *///?} else
              return RenderTypes.armorTranslucent(identifier);
          }
          return original;

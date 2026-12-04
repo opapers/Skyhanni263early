@@ -3,12 +3,18 @@ package at.hannibal2.skyhanni.utils.render.item
 import at.hannibal2.skyhanni.utils.ItemUtils.getSkullOwner
 import at.hannibal2.skyhanni.utils.ItemUtils.getSkullTexture
 import at.hannibal2.skyhanni.utils.SafeItemStack
+import at.hannibal2.skyhanni.utils.compat.RenderCompat
 import at.hannibal2.skyhanni.utils.render.PoseStackUtils.mulPose
 import at.hannibal2.skyhanni.utils.render.item.atlas.SkyHanniAnimatedAtlasKey
 import at.hannibal2.skyhanni.utils.render.item.atlas.SkyHanniAtlasKey
 import com.mojang.blaze3d.platform.Lighting
 import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.Minecraft
+//? if >= 26.3 {
+/*import com.mojang.blaze3d.systems.RenderSystem
+import java.util.Optional
+import java.util.OptionalDouble
+*///?}
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher
 import net.minecraft.client.renderer.state.gui.GuiItemRenderState
@@ -119,7 +125,21 @@ data class SkyHanniGuiItemRenderState(
 
         //~ if < 26.2 'submitNodeStorage' -> 'featureRenderDispatcher.submitNodeStorage'
         trackingState.submit(ps, submitNodeStorage, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0)
-        //? if >= 26.2 {
+        //? if >= 26.3 {
+        /*val colorTarget = RenderCompat.outputColorTextureOverride ?: error("No item render target set")
+        featureRenderDispatcher.prepareFrame(submitNodeStorage).use { frame ->
+            RenderSystem.getDevice().createCommandEncoder().createRenderPass(
+                { "SkyHanni item to texture" },
+                colorTarget,
+                Optional.empty(),
+                RenderCompat.outputDepthTextureOverride,
+                OptionalDouble.empty(),
+            ).use { renderPass ->
+                RenderSystem.bindDefaultUniforms(renderPass)
+                FeatureRenderDispatcher.renderAllFeatures(renderPass, frame)
+            }
+        }
+        *///?} else if >= 26.2 {
         featureRenderDispatcher.renderAllFeatures(submitNodeStorage)
         //?} else {
         /*featureRenderDispatcher.renderAllFeatures()

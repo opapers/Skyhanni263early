@@ -109,6 +109,11 @@ object SignUtils {
         return signText[2] == "Cast your" && signText[3] == "vote"
     }
 
+    //? if >= 26.3 {
+    /*private val AbstractSignEditScreen.signText: Array<Component>
+        get() = this.text.asImmutable().getMessages(false).toTypedArray()
+    *///?} else {
     private val AbstractSignEditScreen.signText: Array<Component>
         get() = this.text.getMessages(false)
+    //?}
 }

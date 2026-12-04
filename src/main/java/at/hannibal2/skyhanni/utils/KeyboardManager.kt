@@ -138,7 +138,11 @@ object KeyboardManager {
             )
             value == InputKeys.KEY_UNKNOWN -> false
             type == MOUSE -> MouseCompat.isButtonDown(value)
+            //? if >= 26.3 {
+            /*else -> InputConstants.isKeyDown(value)
+            *///?} else {
             else -> InputConstants.isKeyDown(Minecraft.getInstance().window, value)
+            //?}
         }
     }
 

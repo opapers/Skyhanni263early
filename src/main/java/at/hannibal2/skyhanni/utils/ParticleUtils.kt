@@ -27,9 +27,18 @@ object ParticleUtils {
                 type = packet.particle.type,
                 location = packet.toLorenzVec(),
                 count = packet.count,
+                //? if >= 26.3 {
+                /*// 26.3 split the speed per axis; servers using the old single speed set all three to the same value.
+                speed = packet.xMaxSpeed,
+                *///?} else {
                 speed = packet.maxSpeed,
+                //?}
                 offset = packet.toOffset(),
+                //? if >= 26.3 {
+                /*longDistance = packet.overrideLimiter,
+                *///?} else {
                 longDistance = packet.isOverrideLimiter,
+                //?}
             ).post().isCancelled
         ) {
             packet.shouldSuppress = true

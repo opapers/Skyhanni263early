@@ -50,8 +50,8 @@ internal class SkyHanniRealtimeItemSlot(val slotSize: Int) : SkyHanniAbstractIte
         val bufferSlice = projectionBuffer.getBuffer(Projection().apply { this.setupOrtho(-1000f, 1000f, size, size, true) })
 
         RenderSystem.setProjectionMatrix(bufferSlice, ProjectionType.ORTHOGRAPHIC)
-        RenderSystem.outputColorTextureOverride = textureView
-        RenderSystem.outputDepthTextureOverride = depthTextureView
+        RenderCompat.outputColorTextureOverride = textureView
+        RenderCompat.outputDepthTextureOverride = depthTextureView
 
         state.renderItemToTexture(
             //~ if < 26.2 'submitNodeStorage' -> 'bufferSource'
@@ -61,8 +61,8 @@ internal class SkyHanniRealtimeItemSlot(val slotSize: Int) : SkyHanniAbstractIte
             pixelSize = slotSize,
         )
 
-        RenderSystem.outputColorTextureOverride = null
-        RenderSystem.outputDepthTextureOverride = null
+        RenderCompat.outputColorTextureOverride = null
+        RenderCompat.outputDepthTextureOverride = null
 
         // Blit is submitted AFTER the texture override is cleared
         submitBlit(state, guiRenderState)

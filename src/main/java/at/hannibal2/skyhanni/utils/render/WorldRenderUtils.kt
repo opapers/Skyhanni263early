@@ -70,7 +70,17 @@ object WorldRenderUtils {
         if (displayMode == SEE_THROUGH) {
             // MC-298659: the vanilla text phase renders before translucent terrain, letting water
             // draw over see-through text. Render only our own text after translucent terrain instead.
-            //? if >= 26.2 {
+            //? if >= 26.3 {
+            /*submitNodeCollector.submitCustom(
+                SubmitRenderPhases.AFTER_TERRAIN,
+                TextFeatureRenderer.Submit(
+                    Matrix4f(matrices.last().pose()),
+                    SEE_THROUGH,
+                    light,
+                    TextFeatureRenderer.Content.Text(x, y, text, shadow, color, backgroundColor, 0),
+                ),
+            )
+            *///?} else if >= 26.2 {
             submitNodeCollector.submitCustom(
                 SubmitRenderPhases.AFTER_TERRAIN,
                 TextFeatureRenderer.Submit(
@@ -368,6 +378,9 @@ object WorldRenderUtils {
             (location.y - cameraPos.y()).toFloat(),
             (location.z - cameraPos.z()).toFloat(),
         )
+        //? if >= 26.3 {
+        /*matrices.rotate(camera.rotation())
+        *///?} else
         matrices.mulPose(camera.rotation())
         matrices.translate(0f, -yOffset * adjustedScale, 0f)
         matrices.scale(adjustedScale, -adjustedScale, adjustedScale)

@@ -5,6 +5,7 @@ import com.mojang.blaze3d.pipeline.RenderTarget
 import com.mojang.blaze3d.systems.GpuDevice
 import com.mojang.blaze3d.systems.RenderPass
 import com.mojang.blaze3d.systems.RenderSystem
+import com.mojang.blaze3d.textures.GpuTextureView
 import net.minecraft.client.renderer.RenderPipelines
 import java.util.OptionalDouble
 
@@ -24,6 +25,26 @@ object RenderCompat {
     const val CLEAR_DEPTH = 0.0
 
     fun getMinecraftGuiTextured(): RenderPipeline = RenderPipelines.GUI_TEXTURED
+
+    /**
+     * The textures SkyHanni renders items into. Before 26.3 these are Minecraft's global output overrides;
+     * 26.3 removed those, so the render pass is opened on these textures explicitly instead.
+     */
+    //? if >= 26.3 {
+    /*var outputColorTextureOverride: GpuTextureView? = null
+    var outputDepthTextureOverride: GpuTextureView? = null
+    *///?} else {
+    var outputColorTextureOverride: GpuTextureView?
+        get() = RenderSystem.outputColorTextureOverride
+        set(value) {
+            RenderSystem.outputColorTextureOverride = value
+        }
+    var outputDepthTextureOverride: GpuTextureView?
+        get() = RenderSystem.outputDepthTextureOverride
+        set(value) {
+            RenderSystem.outputDepthTextureOverride = value
+        }
+    //?}
 
     fun RenderPass.enableRenderPassScissorStateIfAble() {
         val scissorState = RenderSystem.getScissorStateForRenderTypeDraws()
@@ -45,6 +66,9 @@ object RenderCompat {
 
     private fun RenderTarget.findColorAttachment() = this.colorTextureView
 
+    //? if >= 26.3 {
+    /*private fun RenderTarget.findDepthAttachment() = if (this.hasDepth()) this.depthTextureView else null
+    *///?} else
     private fun RenderTarget.findDepthAttachment() = if (this.useDepth) this.depthTextureView else null
 
     fun GpuDevice.createRenderPass(name: String, framebuffer: RenderTarget): RenderPass {
