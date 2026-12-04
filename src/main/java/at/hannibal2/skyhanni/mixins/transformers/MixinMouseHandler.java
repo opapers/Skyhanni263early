@@ -24,6 +24,9 @@ public abstract class MixinMouseHandler {
     private double accumulatedDY;
 
     @Inject(method = "onMove", at = @At("RETURN"))
+    //? if >= 26.3 {
+    /*private void onMouseButton(long window, double x, double y, double xRel, double yRel, CallbackInfo ci) {
+    *///?} else
     private void onMouseButton(long window, double x, double y, CallbackInfo ci) {
         MouseCompat.setDeltaMouseX(this.accumulatedDX);
         MouseCompat.setDeltaMouseY(this.accumulatedDY);
